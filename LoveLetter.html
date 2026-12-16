@@ -1,0 +1,581 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For You, My Love</title>
+    <!-- Tailwind CSS for responsive layout and utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond for romantic serif typography, Plus Jakarta Sans for clean UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Custom romantic styling & animations */
+      :root {
+        --bg-deep: #0d060a;
+        --bg-mid: #1f0a14;
+        --bg-glow: #381022;
+        --rose-primary: #fb7185;
+        --rose-soft: #fecdd3;
+        --crimson-glow: rgba(244, 63, 94, 0.45);
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        background: radial-gradient(
+          circle at 50% 35%,
+          var(--bg-glow) 0%,
+          var(--bg-mid) 45%,
+          var(--bg-deep) 100%
+        );
+        color: #fff1f2;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        overflow: hidden;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* Background Canvas fills entire screen */
+      #romanceCanvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      /* Subtle vignette overlay for depth */
+      .vignette {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(
+          circle at center,
+          transparent 40%,
+          rgba(7, 2, 5, 0.75) 100%
+        );
+        z-index: 2;
+        pointer-events: none;
+      }
+
+      /* Main content layer */
+      .content-wrapper {
+        position: relative;
+        z-index: 10;
+      }
+
+      /* Beating central heart animation */
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+          filter: drop-shadow(0 0 18px var(--crimson-glow));
+        }
+        14% {
+          transform: scale(1.14);
+          filter: drop-shadow(0 0 32px rgba(251, 113, 133, 0.8));
+        }
+        28% {
+          transform: scale(1.03);
+          filter: drop-shadow(0 0 20px var(--crimson-glow));
+        }
+        42% {
+          transform: scale(1.11);
+          filter: drop-shadow(0 0 28px rgba(251, 113, 133, 0.75));
+        }
+        70% {
+          transform: scale(1);
+          filter: drop-shadow(0 0 18px var(--crimson-glow));
+        }
+      }
+
+      .heart-beat {
+        animation: heartbeat 2.4s infinite ease-in-out;
+        transition: transform 0.2s ease;
+      }
+
+      .heart-container:active .heart-beat {
+        transform: scale(0.92);
+      }
+
+      /* Smooth line-by-line reveal animation */
+      .letter-line {
+        opacity: 0;
+        transform: translateY(18px);
+        filter: blur(4px);
+        transition:
+          opacity 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 1.4s cubic-bezier(0.22, 1, 0.36, 1),
+          filter 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .letter-line.visible {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+      }
+
+      /* Font utility for clean subtle controls */
+      .font-ui {
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+
+      /* Soft pulsing halo behind central heart */
+      @keyframes haloPulse {
+        0%,
+        100% {
+          opacity: 0.35;
+          transform: scale(0.95);
+        }
+        50% {
+          opacity: 0.65;
+          transform: scale(1.15);
+        }
+      }
+
+      .heart-halo {
+        animation: haloPulse 3.5s infinite ease-in-out;
+      }
+    </style>
+  </head>
+  <body
+    class="flex flex-col items-center justify-center px-6 py-10 cursor-pointer"
+    id="interactiveStage"
+  >
+    <!-- Ambient Romantic Particle & Heart Canvas -->
+    <canvas id="romanceCanvas"></canvas>
+
+    <!-- Soft Atmospheric Vignette -->
+    <div class="vignette"></div>
+
+    <!-- Main Letter Container -->
+    <main
+      class="content-wrapper w-full max-w-xl mx-auto flex flex-col items-center text-center"
+    >
+      <!-- Interactive Central Beating Heart -->
+      <div
+        id="heartTrigger"
+        class="heart-container relative mb-8 sm:mb-10 flex items-center justify-center p-4 group"
+        title="Tap the heart"
+      >
+        <!-- Soft radial glow behind heart -->
+        <div
+          class="heart-halo absolute w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-rose-500/25 blur-xl pointer-events-none"
+        ></div>
+
+        <!-- SVG Glowing Gradient Heart -->
+        <svg
+          class="heart-beat w-16 h-16 sm:w-20 sm:h-20 text-rose-400 relative z-10 transition-transform duration-300 group-hover:scale-105"
+          viewBox="0 0 24 24"
+          fill="url(#heartGrad)"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="heartGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fda4af" />
+              <stop offset="50%" stop-color="#f43f5e" />
+              <stop offset="100%" stop-color="#be123c" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+          />
+        </svg>
+      </div>
+
+      <!-- Minimalist Line-by-Line Love Letter -->
+      <div id="letterContainer" class="space-y-5 sm:space-y-6 px-2">
+        <p
+          class="letter-line text-2xl sm:text-3xl md:text-4xl italic font-semibold text-rose-200 tracking-wide"
+        >
+          My Love,
+        </p>
+        <p
+          class="letter-line text-xl sm:text-2xl md:text-3xl font-normal text-rose-50/95 leading-relaxed"
+        >
+          Thank you for coming into my life...
+        </p>
+        <p
+          class="letter-line text-xl sm:text-2xl md:text-3xl font-normal text-rose-50/95 leading-relaxed"
+        >
+          ...and turning ordinary days into my favorite memories.
+        </p>
+        <p
+          class="letter-line text-xl sm:text-2xl md:text-3xl font-normal text-rose-100/95 leading-relaxed"
+        >
+          You make everything feel warmer, brighter, and truly special.
+        </p>
+        <p
+          class="letter-line pt-3 text-2xl sm:text-3xl md:text-4xl italic font-semibold text-rose-300 tracking-wide drop-shadow-[0_0_15px_rgba(251,113,133,0.4)]"
+        >
+          I love you, always.
+        </p>
+      </div>
+
+      <!-- Subtle Controls & Hint Area -->
+      <div
+        class="mt-10 sm:mt-12 h-12 flex flex-col items-center justify-center"
+      >
+        <!-- Hint shown while animating -->
+        <p
+          id="tapHint"
+          class="font-ui text-xs tracking-widest uppercase text-rose-200/40 transition-opacity duration-700"
+        >
+          Tap anywhere for magic
+        </p>
+
+        <!-- Replay Button (fades in after all lines appear) -->
+        <button
+          id="replayBtn"
+          type="button"
+          class="font-ui hidden opacity-0 items-center gap-2 px-5 py-2.5 rounded-full bg-rose-500/15 hover:bg-rose-500/25 border border-rose-300/25 text-rose-200 text-xs sm:text-sm tracking-wider uppercase transition-all duration-700 backdrop-blur-sm shadow-lg shadow-rose-950/40 active:scale-95"
+        >
+          <svg
+            class="w-3.5 h-3.5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+          <span>Read Again</span>
+        </button>
+      </div>
+    </main>
+
+    <script>
+      /**
+       * Romantic Background Canvas & Interactive Heart Burst Engine
+       * Renders soft floating bokeh lights, rising translucent hearts,
+       * and interactive bursts of hearts wherever the user taps/clicks.
+       */
+      (function () {
+        const canvas = document.getElementById("romanceCanvas");
+        const ctx = canvas.getContext("2d");
+        let width = (canvas.width = window.innerWidth);
+        let height = (canvas.height = window.innerHeight);
+
+        // Resize canvas gracefully on screen rotation or window resize
+        window.addEventListener("resize", () => {
+          width = canvas.width = window.innerWidth;
+          height = canvas.height = window.innerHeight;
+        });
+
+        // Color palette for floating elements
+        const colors = [
+          "rgba(251, 113, 133, ", // Rose 400
+          "rgba(244, 63, 94, ", // Rose 500
+          "rgba(253, 164, 175, ", // Rose 300
+          "rgba(255, 228, 230, ", // Rose 100
+          "rgba(232, 121, 249, ", // Soft romantic magenta tint
+        ];
+
+        // Helper to draw a smooth heart path on canvas
+        function drawHeartShape(x, y, size, rotation, color, alpha) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(rotation);
+          ctx.scale(size / 20, size / 20);
+          ctx.beginPath();
+          ctx.moveTo(0, -5);
+          ctx.bezierCurveTo(-10, -15, -20, -2, 0, 12);
+          ctx.bezierCurveTo(20, -2, 10, -15, 0, -5);
+          ctx.closePath();
+          ctx.fillStyle = color + alpha + ")";
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Ambient rising hearts and glowing bokeh particles
+        const ambientParticles = [];
+        const maxAmbient = Math.min(45, Math.floor((width * height) / 22000));
+
+        class AmbientParticle {
+          constructor(initialY = null) {
+            this.reset(initialY);
+          }
+
+          reset(initialY = null) {
+            this.x = Math.random() * width;
+            this.y = initialY !== null ? initialY : height + Math.random() * 60;
+            this.isHeart = Math.random() > 0.42; // 58% hearts, 42% glowing bokeh orbs
+            this.size = this.isHeart
+              ? 8 + Math.random() * 14
+              : 2 + Math.random() * 5;
+            this.speedY = 0.25 + Math.random() * 0.65;
+            this.driftX = (Math.random() - 0.5) * 0.4;
+            this.wobbleSpeed = 0.01 + Math.random() * 0.02;
+            this.wobbleOffset = Math.random() * Math.PI * 2;
+            this.rotation = (Math.random() - 0.5) * 0.5;
+            this.rotationSpeed = (Math.random() - 0.5) * 0.008;
+            this.maxAlpha = this.isHeart
+              ? 0.14 + Math.random() * 0.26
+              : 0.25 + Math.random() * 0.45;
+            this.alpha = 0;
+            this.colorBase = colors[Math.floor(Math.random() * colors.length)];
+          }
+
+          update() {
+            this.y -= this.speedY;
+            this.wobbleOffset += this.wobbleSpeed;
+            this.x += this.driftX + Math.sin(this.wobbleOffset) * 0.35;
+            this.rotation += this.rotationSpeed;
+
+            // Fade in smoothly at bottom, fade out near top
+            const progress = 1 - this.y / height;
+            if (progress < 0.15) {
+              this.alpha = (progress / 0.15) * this.maxAlpha;
+            } else if (progress > 0.8) {
+              this.alpha = Math.max(0, ((1 - progress) / 0.2) * this.maxAlpha);
+            } else {
+              this.alpha = this.maxAlpha;
+            }
+
+            if (this.y < -40) {
+              this.reset();
+            }
+          }
+
+          draw() {
+            if (this.isHeart) {
+              drawHeartShape(
+                this.x,
+                this.y,
+                this.size,
+                this.rotation,
+                this.colorBase,
+                this.alpha,
+              );
+            } else {
+              ctx.beginPath();
+              ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+              ctx.fillStyle = this.colorBase + this.alpha + ")";
+              ctx.shadowBlur = 12;
+              ctx.shadowColor = this.colorBase + "0.6)";
+              ctx.fill();
+              ctx.shadowBlur = 0;
+            }
+          }
+        }
+
+        // Populate initial screen with floating elements
+        for (let i = 0; i < maxAmbient; i++) {
+          ambientParticles.push(new AmbientParticle(Math.random() * height));
+        }
+
+        // Interactive Burst Hearts when user clicks/taps
+        const burstHearts = [];
+
+        class BurstHeart {
+          constructor(x, y) {
+            this.x = x;
+            this.y = y;
+            const angle = Math.random() * Math.PI * 2;
+            const velocity = 1.2 + Math.random() * 3.2;
+            this.vx = Math.cos(angle) * velocity;
+            this.vy = Math.sin(angle) * velocity - 1.2; // slight upward bias
+            this.size = 7 + Math.random() * 11;
+            this.alpha = 0.95;
+            this.decay = 0.014 + Math.random() * 0.012;
+            this.rotation = (Math.random() - 0.5) * 0.8;
+            this.colorBase = colors[Math.floor(Math.random() * 3)]; // rich rose tones
+          }
+
+          update() {
+            this.x += this.vx;
+            this.y += this.vy;
+            this.vy -= 0.03; // float gently upward
+            this.vx *= 0.98;
+            this.alpha -= this.decay;
+          }
+
+          draw() {
+            if (this.alpha <= 0) return;
+            drawHeartShape(
+              this.x,
+              this.y,
+              this.size,
+              this.rotation,
+              this.colorBase,
+              Math.max(0, this.alpha),
+            );
+          }
+        }
+
+        function spawnHeartBurst(x, y, count = 12) {
+          for (let i = 0; i < count; i++) {
+            burstHearts.push(new BurstHeart(x, y));
+          }
+        }
+
+        // Main animation loop
+        function animate() {
+          ctx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < ambientParticles.length; i++) {
+            ambientParticles[i].update();
+            ambientParticles[i].draw();
+          }
+
+          for (let i = burstHearts.length - 1; i >= 0; i--) {
+            burstHearts[i].update();
+            burstHearts[i].draw();
+            if (burstHearts[i].alpha <= 0) {
+              burstHearts.splice(i, 1);
+            }
+          }
+
+          requestAnimationFrame(animate);
+        }
+
+        // Start canvas animation once window loads
+        window.addEventListener("load", () => {
+          animate();
+          startLetterSequence();
+        });
+
+        /**
+         * Line-by-Line Text Reveal Controller
+         */
+        const lines = document.querySelectorAll(".letter-line");
+        const replayBtn = document.getElementById("replayBtn");
+        const tapHint = document.getElementById("tapHint");
+        let revealTimers = [];
+        let currentLineIndex = 0;
+
+        function clearRevealTimers() {
+          revealTimers.forEach((timer) => clearTimeout(timer));
+          revealTimers = [];
+        }
+
+        function showReplayButton() {
+          tapHint.style.opacity = "0";
+          setTimeout(() => {
+            tapHint.classList.add("hidden");
+            replayBtn.classList.remove("hidden");
+            replayBtn.classList.add("inline-flex");
+            // Trigger reflow for transition
+            void replayBtn.offsetWidth;
+            replayBtn.style.opacity = "1";
+          }, 400);
+        }
+
+        function startLetterSequence() {
+          clearRevealTimers();
+          currentLineIndex = 0;
+
+          // Reset lines
+          lines.forEach((line) => line.classList.remove("visible"));
+
+          // Reset controls
+          replayBtn.style.opacity = "0";
+          replayBtn.classList.add("hidden");
+          replayBtn.classList.remove("inline-flex");
+          tapHint.classList.remove("hidden");
+          tapHint.style.opacity = "1";
+
+          // Reveal each line one by one with romantic pacing
+          const initialDelay = 700;
+          const lineInterval = 2100;
+
+          lines.forEach((line, index) => {
+            const timer = setTimeout(
+              () => {
+                line.classList.add("visible");
+                currentLineIndex = index + 1;
+
+                // Gentle celebratory heart burst on the final "I love you, always." line
+                if (index === lines.length - 1) {
+                  const rect = document
+                    .getElementById("heartTrigger")
+                    .getBoundingClientRect();
+                  spawnHeartBurst(
+                    rect.left + rect.width / 2,
+                    rect.top + rect.height / 2,
+                    18,
+                  );
+                  setTimeout(showReplayButton, 1600);
+                }
+              },
+              initialDelay + index * lineInterval,
+            );
+
+            revealTimers.push(timer);
+          });
+        }
+
+        // Allow tapping anywhere to spawn hearts and gently speed up the next line if desired
+        document
+          .getElementById("interactiveStage")
+          .addEventListener("click", (e) => {
+            // Ignore if clicking the replay button directly
+            if (e.target.closest("#replayBtn")) return;
+
+            spawnHeartBurst(e.clientX, e.clientY, 10);
+
+            // If lines are still revealing, tapping reveals the next hidden line immediately
+            if (currentLineIndex < lines.length) {
+              clearRevealTimers();
+              lines[currentLineIndex].classList.add("visible");
+              currentLineIndex++;
+
+              if (currentLineIndex === lines.length) {
+                const rect = document
+                  .getElementById("heartTrigger")
+                  .getBoundingClientRect();
+                spawnHeartBurst(
+                  rect.left + rect.width / 2,
+                  rect.top + rect.height / 2,
+                  18,
+                );
+                setTimeout(showReplayButton, 1400);
+              } else {
+                // Resume automatic reveal for remaining lines
+                const remaining = Array.from(lines).slice(currentLineIndex);
+                remaining.forEach((line, idx) => {
+                  const timer = setTimeout(
+                    () => {
+                      line.classList.add("visible");
+                      currentLineIndex++;
+                      if (currentLineIndex === lines.length) {
+                        const rect = document
+                          .getElementById("heartTrigger")
+                          .getBoundingClientRect();
+                        spawnHeartBurst(
+                          rect.left + rect.width / 2,
+                          rect.top + rect.height / 2,
+                          18,
+                        );
+                        setTimeout(showReplayButton, 1600);
+                      }
+                    },
+                    (idx + 1) * 2000,
+                  );
+                  revealTimers.push(timer);
+                });
+              }
+            }
+          });
+
+        // Replay button click handler
+        replayBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          startLetterSequence();
+        });
+      })();
+    </script>
+  </body>
+</html>
